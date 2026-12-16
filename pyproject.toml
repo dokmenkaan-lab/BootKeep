@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bootkeep"
+version = "1.0.0"
+description = "Non-destructive multiboot USB creator — boot ISO/IMG files without wiping your USB data."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "dokmenkaan-lab" }]
+keywords = ["usb", "multiboot", "iso", "grub", "uefi", "non-destructive", "ventoy-alternative"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Boot",
+]
+
+[project.scripts]
+bootkeep = "bootkeep.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bootkeep*"]
